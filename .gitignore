@@ -1,0 +1,30 @@
+# Track only course-project submission directories at the root.
+/*
+!/.gitignore
+!/01_项目需求分析/
+!/02_数据库概念设计/
+!/03_数据库逻辑设计/
+!/04_数据库实现/
+!/05_JDBC应用编程/
+!/06_测试与优化/
+
+# Only SQL scripts belong in the database submission.
+/04_数据库实现/*
+!/04_数据库实现/*.sql
+
+# Editor files, local credentials and build output.
+~$*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.class
+target/
+out/
+build/
+.gradle/
+.env
+.env.*
+!.env.example
+*.log
