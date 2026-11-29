@@ -1,0 +1,8 @@
+# Copy to db.properties and edit locally. Never commit real credentials.
+# The URL selects the host, port, schema, TLS and other Connector/J options.
+db.url=jdbc:mysql://localhost:3306/cams?sslMode=PREFERRED&connectionTimeZone=LOCAL
+db.user=YOUR_DATABASE_USER
+db.password=YOUR_DATABASE_PASSWORD
+# Milliseconds; zero is deliberately not allowed to avoid unbounded waits.
+db.connectTimeout=5000
+db.socketTimeout=15000

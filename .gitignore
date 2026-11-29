@@ -28,3 +28,7 @@ build/
 .env.*
 !.env.example
 *.log
+
+# Developer-specific JDBC settings (the example remains tracked).
+/05_JDBC应用编程/Java项目源代码/config/db.properties
+/05_JDBC应用编程/Java项目源代码/config/local-setup-status.json
