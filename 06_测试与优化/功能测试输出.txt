@@ -1,0 +1,57 @@
+mvn -B -ntp clean verify（测试摘要）
+
+[INFO] Running edu.cams.config.DatabaseConfigTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.110 s -- in edu.cams.config.DatabaseConfigTest
+[INFO] Running edu.cams.MySqlIntegrationTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.378 s -- in edu.cams.MySqlIntegrationTest
+[INFO] Running edu.cams.util.TransactionManagerTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.729 s -- in edu.cams.util.TransactionManagerTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+打包 JAR 的 --check 与学生菜单实际输出
+
+数据库连接及表结构检查通过。
+CAMS 高校教学管理系统
+课程演示模式：按学号/工号选择身份，未实现口令认证。
+
+主菜单：1 教务管理员 | 2 学生 | 3 教师 | 0 退出
+选择> 学号>
+学生 S010：1 可选教学班 | 2 本人选课及成绩 | 3 选课 | 4 退课 | 0 返回
+选择> 学期（YYYY-1 或 YYYY-2，留空查询全部）> 没有符合条件的记录。
+
+学生 S010：1 可选教学班 | 2 本人选课及成绩 | 3 选课 | 4 退课 | 0 返回
+选择> 教学班 ID> 选课成功，事务已提交。
+
+学生 S010：1 可选教学班 | 2 本人选课及成绩 | 3 选课 | 4 退课 | 0 返回
+选择> 学期（YYYY-1 或 YYYY-2，留空查询全部）> --- 记录 1 ---
+学号: S010
+学生姓名: 何乐
+教学班 ID: 2
+学期: 2026-1
+班序号: 1
+课程编号: C002
+课程名称: 程序设计
+学分: 3.0
+教师姓名: 钱卓
+选课时间: 2026-12-02T16:47:18
+成绩: 未录入/无数据
+共 1 条记录。
+
+学生 S010：1 可选教学班 | 2 本人选课及成绩 | 3 选课 | 4 退课 | 0 返回
+选择> 教学班 ID> 不能重复选课。
+
+学生 S010：1 可选教学班 | 2 本人选课及成绩 | 3 选课 | 4 退课 | 0 返回
+选择> 教学班 ID> 确认操作请输入 YES，其他输入取消> 退课成功，事务已提交。
+
+学生 S010：1 可选教学班 | 2 本人选课及成绩 | 3 选课 | 4 退课 | 0 返回
+选择> 学期（YYYY-1 或 YYYY-2，留空查询全部）> 没有符合条件的记录。
+
+学生 S010：1 可选教学班 | 2 本人选课及成绩 | 3 选课 | 4 退课 | 0 返回
+选择>
+主菜单：1 教务管理员 | 2 学生 | 3 教师 | 0 退出
+选择> 已退出。
+
+退课后复查 S010 的选课记录数（MySQL）
+
+0
