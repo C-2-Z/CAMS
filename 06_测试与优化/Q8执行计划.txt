@@ -1,0 +1,41 @@
+MySQL version: 8.4.9
+Rows (student, teaching_class, enrollment): 6010, 131, 120014
+Identical ordered results: 70 rows
+Result SHA-256: c18cae241034cf000784a5bad282293e953d975e92f46e974a0313b5cb893c36
+Sample (class, course, teacher, capacity, enrolled, seats, graded, mean, pass %):
+1	数据库系统	沈文	3	3	0	2	86.50	100.00
+2	程序设计	钱卓	6	2	4	2	71.50	50.00
+3	数据结构	蒋原	6	2	4	1	89.00	100.00
+4	计算机网络	陆川	6	1	5	1	60.00	100.00
+5	操作系统	方静	6	1	5	1	78.00	100.00
+6	软件工程	高远	6	1	5	1	0.00	0.00
+7	高等数学	罗清	6	1	5	0	NULL	NULL
+8	离散数学	程珂	6	1	5	1	100.00	100.00
+9	信息安全导论	唐雪	6	0	6	0	NULL	NULL
+10	数据库系统	苏韵	6	1	5	0	NULL	NULL
+
+Baseline root times (ms): [178.0, 189.0, 178.0, 188.0, 191.0, 183.0, 190.0]
+Baseline median (ms): 188.000
+-> Sort: tc.class_id, c.course_name, t.teacher_name, tc.capacity  (actual time=190..190 rows=70 loops=1)
+    -> Table scan on <temporary>  (actual time=190..190 rows=70 loops=1)
+        -> Aggregate using temporary table  (actual time=190..190 rows=70 loops=1)
+            -> Nested loop left join  (cost=16360 rows=46580) (actual time=0.0573..119 rows=60014 loops=1)
+                -> Nested loop inner join  (cost=56.8 rows=70) (actual time=0.043..0.335 rows=70 loops=1)
+                    -> Nested loop inner join  (cost=32.2 rows=70) (actual time=0.0398..0.268 rows=70 loops=1)
+                        -> Index lookup on tc using uk_class_term_course_section (term_code='2026-1'), with index condition: (tc.term_code = '2026-1')  (cost=7.75 rows=70) (actual time=0.0338..0.153 rows=70 loops=1)
+                        -> Single-row index lookup on c using PRIMARY (course_no=tc.course_no)  (cost=0.251 rows=1) (actual time=0.00114..0.00121 rows=1 loops=70)
+                    -> Single-row index lookup on t using PRIMARY (teacher_no=tc.teacher_no)  (cost=0.251 rows=1) (actual time=536e-6..657e-6 rows=1 loops=70)
+                -> Index lookup on e using ix_enrollment_class (class_id=tc.class_id)  (cost=167 rows=665) (actual time=0.115..1.67 rows=857 loops=70)
+
+Candidate index enabled root times (ms): [99.1, 84.2, 80.7, 82.8, 83.6, 95.9, 98.6]
+Candidate index enabled median (ms): 84.200
+-> Sort: tc.class_id, c.course_name, t.teacher_name, tc.capacity  (actual time=98.6..98.6 rows=70 loops=1)
+    -> Table scan on <temporary>  (actual time=98.5..98.6 rows=70 loops=1)
+        -> Aggregate using temporary table  (actual time=98.5..98.5 rows=70 loops=1)
+            -> Nested loop left join  (cost=8317 rows=73548) (actual time=0.0609..17.7 rows=60014 loops=1)
+                -> Nested loop inner join  (cost=56.8 rows=70) (actual time=0.0521..0.374 rows=70 loops=1)
+                    -> Nested loop inner join  (cost=32.2 rows=70) (actual time=0.0491..0.31 rows=70 loops=1)
+                        -> Index lookup on tc using uk_class_term_course_section (term_code='2026-1'), with index condition: (tc.term_code = '2026-1')  (cost=7.75 rows=70) (actual time=0.0428..0.171 rows=70 loops=1)
+                        -> Single-row index lookup on c using PRIMARY (course_no=tc.course_no)  (cost=0.251 rows=1) (actual time=0.00172..0.00177 rows=1 loops=70)
+                    -> Single-row index lookup on t using PRIMARY (teacher_no=tc.teacher_no)  (cost=0.251 rows=1) (actual time=581e-6..631e-6 rows=1 loops=70)
+                -> Covering index lookup on e using ix_task6_enrollment_class_score (class_id=tc.class_id)  (cost=14.4 rows=1051) (actual time=0.0132..0.214 rows=857 loops=70)
